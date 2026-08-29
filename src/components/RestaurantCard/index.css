@@ -1,0 +1,123 @@
+.restaurant-card-item {
+  list-style: none;
+  background-color: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+  border: 1px solid #f1f5f9;
+}
+
+.restaurant-card-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+}
+
+.restaurant-card-link {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  gap: 16px;
+  text-decoration: none;
+  color: inherit;
+  width: 100%;
+}
+
+.restaurant-img-wrapper {
+  width: 130px;
+  height: 95px;
+  min-width: 130px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.restaurant-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.restaurant-card-item:hover .restaurant-card-image {
+  transform: scale(1.05);
+}
+
+.restaurant-card-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+}
+
+.restaurant-card-name {
+  color: #1e293b;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.restaurant-card-cuisine {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.restaurant-rating-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.rating-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #ffffff;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.rating-star-icon {
+  font-size: 10px;
+}
+
+.rating-number {
+  line-height: 1;
+}
+
+.rating-reviews-count {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+@media screen and (max-width: 576px) {
+  .restaurant-card-link {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .restaurant-img-wrapper {
+    width: 100px;
+    height: 80px;
+    min-width: 100px;
+  }
+
+  .restaurant-card-name {
+    font-size: 15px;
+  }
+
+  .restaurant-card-cuisine {
+    font-size: 12px;
+  }
+}

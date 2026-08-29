@@ -1,0 +1,69 @@
+.carousel-wrapper {
+  max-width: 1200px;
+  margin: 24px auto;
+  padding: 0 24px;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.carousel-slide-item {
+  outline: none;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.carousel-banner-image {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.offers-loader-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 320px;
+  max-width: 1200px;
+  margin: 24px auto;
+}
+
+.offers-failure-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  gap: 12px;
+}
+
+.offers-failure-text {
+  color: #64748b;
+  font-size: 15px;
+}
+
+.offers-retry-btn {
+  background-color: #f7931e;
+  color: #ffffff;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+@media screen and (max-width: 768px) {
+  .carousel-wrapper {
+    margin: 16px auto;
+    padding: 0 16px;
+  }
+
+  .carousel-banner-image {
+    height: 180px;
+    border-radius: 12px;
+  }
+
+  .offers-loader-container {
+    min-height: 180px;
+  }
+}
