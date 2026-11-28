@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react'
 import Cookies from 'js-cookie'
 import { BsFilterLeft, BsSearch } from 'react-icons/bs'
+import { API_ENDPOINTS } from '../../config/apiConfig'
 import { Oval } from '../Loader'
 import RestaurantCard from '../RestaurantCard'
 import Pagination from '../Pagination'
@@ -42,7 +43,7 @@ const PopularRestaurants = () => {
     setApiStatus(apiStatusConstants.inProgress)
     const jwtToken = Cookies.get('jwt_token')
     const offset = (activePage - 1) * LIMIT
-    let url = `https://apis.ccbp.in/restaurants-list?offset=${offset}&limit=${LIMIT}&sort_by_rating=${selectedSortByValue}`
+    let url = `${API_ENDPOINTS.restaurantsList}?offset=${offset}&limit=${LIMIT}&sort_by_rating=${selectedSortByValue}`
     if (searchInput.trim()) {
       url += `&search=${encodeURIComponent(searchInput.trim())}`
     }
@@ -78,7 +79,7 @@ const PopularRestaurants = () => {
       } else {
         setApiStatus(apiStatusConstants.failure)
       }
-    } catch (error) {
+    } catch {
       setApiStatus(apiStatusConstants.failure)
     }
   }, [activePage, selectedSortByValue, searchInput])

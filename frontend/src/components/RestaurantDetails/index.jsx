@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react'
 import { useParams } from 'react-router-dom'
 import Cookies from 'js-cookie'
+import { API_ENDPOINTS } from '../../config/apiConfig'
 import { Oval } from '../Loader'
 import { FaStar, FaRupeeSign } from 'react-icons/fa'
 import Header from '../Header'
@@ -24,7 +25,7 @@ const RestaurantDetails = () => {
   const getRestaurantDetails = useCallback(async () => {
     setApiStatus(apiStatusConstants.inProgress)
     const jwtToken = Cookies.get('jwt_token')
-    const url = `https://apis.ccbp.in/restaurants-list/${id}`
+    const url = API_ENDPOINTS.restaurantDetails(id)
     const options = {
       headers: {
         Authorization: `Bearer ${jwtToken}`,
@@ -62,7 +63,7 @@ const RestaurantDetails = () => {
       } else {
         setApiStatus(apiStatusConstants.failure)
       }
-    } catch (error) {
+    } catch {
       setApiStatus(apiStatusConstants.failure)
     }
   }, [id])
@@ -122,6 +123,10 @@ const RestaurantDetails = () => {
                 src={imageUrl}
                 alt="restaurant"
                 className="restaurant-banner-image"
+                onError={(e) => {
+                  e.target.onerror = null
+                  e.target.src = 'https://assets.ccbp.in/frontend/react-js/tasty-kitchens/restaurants/street-food-avenue-2200001.webp'
+                }}
               />
             </div>
             <div className="restaurant-banner-details">

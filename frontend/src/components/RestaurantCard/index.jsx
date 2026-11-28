@@ -19,6 +19,10 @@ const RestaurantCard = ({ restaurantData }) => {
             src={imageUrl}
             alt="restaurant"
             className="restaurant-card-image"
+            onError={(e) => {
+              e.target.onerror = null
+              e.target.src = 'https://assets.ccbp.in/frontend/react-js/tasty-kitchens/restaurants/street-food-avenue-2200001.webp'
+            }}
           />
         </div>
         <div className="restaurant-card-info">

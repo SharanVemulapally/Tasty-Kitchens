@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import Cookies from 'js-cookie'
+import { API_ENDPOINTS } from '../../config/apiConfig'
 import './index.css'
 
 const Login = () => {
@@ -40,9 +41,12 @@ const Login = () => {
     setIsLoading(true)
     setShowSubmitError(false)
     const userDetails = { username, password }
-    const url = 'https://apis.ccbp.in/login'
+    const url = API_ENDPOINTS.login
     const options = {
       method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
       body: JSON.stringify(userDetails),
     }
 
@@ -54,7 +58,7 @@ const Login = () => {
       } else {
         onSubmitFailure(data.error_msg || 'Invalid Credentials')
       }
-    } catch (error) {
+    } catch {
       onSubmitFailure('Something went wrong. Please try again.')
     }
   }

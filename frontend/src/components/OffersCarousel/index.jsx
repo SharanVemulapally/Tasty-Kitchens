@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useCallback } from 'react'
 import Cookies from 'js-cookie'
 import Slider from 'react-slick'
+import { API_ENDPOINTS } from '../../config/apiConfig'
 import { Oval } from '../Loader'
 import 'slick-carousel/slick/slick.css'
 import 'slick-carousel/slick/slick-theme.css'
@@ -17,14 +18,10 @@ const OffersCarousel = () => {
   const [offersList, setOffersList] = useState([])
   const [apiStatus, setApiStatus] = useState(apiStatusConstants.initial)
 
-  useEffect(() => {
-    getOffers()
-  }, [])
-
-  const getOffers = async () => {
+  const getOffers = useCallback(async () => {
     setApiStatus(apiStatusConstants.inProgress)
     const jwtToken = Cookies.get('jwt_token')
-    const url = 'https://apis.ccbp.in/restaurants-list/offers'
+    const url = API_ENDPOINTS.offers
     const options = {
       headers: {
         Authorization: `Bearer ${jwtToken}`,
@@ -45,10 +42,14 @@ const OffersCarousel = () => {
       } else {
         setApiStatus(apiStatusConstants.failure)
       }
-    } catch (error) {
+    } catch {
       setApiStatus(apiStatusConstants.failure)
     }
-  }
+  }, [])
+
+  useEffect(() => {
+    getOffers()
+  }, [getOffers])
 
   const renderLoadingView = () => (
     <div
@@ -84,6 +85,10 @@ const OffersCarousel = () => {
                 src={eachOffer.imageUrl}
                 alt="offer"
                 className="carousel-banner-image"
+                onError={(e) => {
+                  e.target.onerror = null
+                  e.target.src = 'https://assets.ccbp.in/frontend/react-js/restaurants-app-project/carousel-images-jammu-special.jpg'
+                }}
               />
             </div>
           ))}

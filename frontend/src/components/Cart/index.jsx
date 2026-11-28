@@ -1,4 +1,6 @@
 import React, { useState } from 'react'
+import Cookies from 'js-cookie'
+import { API_ENDPOINTS } from '../../config/apiConfig'
 import { FaRupeeSign } from 'react-icons/fa'
 import Header from '../Header'
 import CartItem from '../CartItem'
@@ -12,7 +14,28 @@ const Cart = () => {
   const [isOrderPlaced, setIsOrderPlaced] = useState(false)
   const { cartList, clearCart } = useCart()
 
-  const onClickPlaceOrder = () => {
+  const onClickPlaceOrder = async () => {
+    const jwtToken = Cookies.get('jwt_token')
+    const totalCost = calculateTotalOrderCost()
+    try {
+      await fetch(API_ENDPOINTS.orders, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${jwtToken}`,
+        },
+        body: JSON.stringify({
+          total_cost: totalCost,
+          items: cartList.map((item) => ({
+            name: item.name,
+            cost: item.cost,
+            quantity: item.quantity,
+          })),
+        }),
+      })
+    } catch (e) {
+      console.error('Error placing order:', e)
+    }
     setIsOrderPlaced(true)
     clearCart()
   }

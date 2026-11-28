@@ -41,7 +41,15 @@ const FoodItem = ({ foodItemDetails }) => {
       className="food-item-card"
     >
       <div className="food-item-img-container">
-        <img src={imageUrl} alt={name} className="food-item-image" />
+        <img
+          src={imageUrl}
+          alt={name}
+          className="food-item-image"
+          onError={(e) => {
+            e.target.onerror = null
+            e.target.src = 'https://assets.ccbp.in/frontend/react-js/tasty-kitchens/food-items-2/chicken-salad-16.jpg'
+          }}
+        />
       </div>
       <div className="food-item-info">
         <h3 className="food-item-name">{name}</h3>
